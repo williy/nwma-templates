@@ -70,4 +70,5 @@ activity_log:
       - "リソース分類を Data Asset / Vessel / Control に揃え、秘密情報・IaC State の分離管理や例外の期限・再評価日・代替統制の記載項目を明確化。"
       - "異常・未達時の対応を Detect → Evaluate → Enforce の流れと安全条件に整合。"
     status: "READY"
+
 ```
