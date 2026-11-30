@@ -36,7 +36,7 @@ A-103（Control）および A-301〜A-303 に基づき、アクセス制限・�
 ```yaml
 nwma_version: "v2026.6"
 sheet_id: "C-Sheet"
-sheet_version: "v1.1"
+sheet_version: "v1.2"
 status: "Draft" # Draft / Approved / Deprecated
 
 activity_log:
@@ -46,6 +46,13 @@ activity_log:
       - "検証シナリオ（C-No）と実行ごとの証跡（Run-ID / Evidence-ID）を区別して記録する前提に整理。"
       - "不合格時の是正処置を Detect → Evaluate → Enforce の流れおよび安全条件と整合。"
       - "Data Asset / Vessel / Control および例外の期限・再評価管理に対応した検証項目へ更新。"
+    status: "READY"
+  - date: "2026-11-30"
+    action: "用語・表現の現場向け調整および検証・是正記述の整合"
+    detail:
+      - "「物理的に執行」「不滅性」「強制執行」「野良設定」「即時遮断」などの強い表現を整理し、実務向けの表現と用語に統一。"
+      - "存在していなかった参照先（B-404）を B-402 へ修正し、Data Asset / Vessel / Control および例外の期限・再評価確認の項目を整理。"
+      - "不合格時の是正処置を Detect → Evaluate → Enforce の流れと安全条件（停止条件・再合意・記録）に整合。"
     status: "READY"
 
 ```
