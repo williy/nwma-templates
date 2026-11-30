@@ -2,52 +2,52 @@ version: "2026.04.26"
 project: NWMA (Net Worth Management Architecture)
 japanese_name: "IT資産価値管理方式"
 author_profile: "プラットフォームアーキテクト、インフラエンジニア"
-status: "LOCKED" # 統治プロトコルの最終確定
+status: "LOCKED" # 基本ルールの確定状態
 
 # 核心的思想
 core_philosophy:
-  statement: "SLAを自動執行しない設計は未完成であり、責任境界なき運用は資産の汚染である"
-  goal: "効率化によって失われた設計の『判断』と『意味』を取り戻し、価値を保存し続ける"
-  governance: "人間を単純な調整から解放し、数学的な誠実さと『物理的な拒絶（403）』による統治をシステムに義務付ける"
+  statement: "SLAや運用指標を仕組みで守れない設計は未完成であり、責任境界のない運用は資産の劣化につながる"
+  goal: "効率化の過程で失われがちな設計の『判断理由（Why）』と『前提条件』を残し、長期にわたって価値を維持する"
+  governance: "人間の注意力や手作業の調整だけに頼らず、監視・検証と、安全条件を満たした仕組みによる検知・評価・是正を前提とする"
 
-# 統治階層の定義
+# 設計・運用管理と支援ツールの定義
 architecture_layers:
-  NWMA (The Constitution):
-    role: "最上位の設計憲法・判断基準の策定"
-    responsibility: "A/B/Cシートの整合性担保、および『責任主権(Ownership)』の確立"
-    action: "Owner/Architect/Builder/Operator の職務を分離し、権限の私物化を許さない"
-    in_short: "10年後、誰もが『この設計思想があるから、今もこの資産は清潔だ』と確信できる統治の仕組み"
+  NWMA:
+    role: "最上位の設計・運用管理体系"
+    responsibility: "A/B/Cシートの整合性管理、および『責任管理（Ownership）』の確立"
+    action: "Owner / Architect / Builder / Operator / Auditor の役割と責任境界を明確にし、権限の集中や私物化を防ぐ"
+    in_short: "10年後でも『なぜこの設計・構成なのか』と『現在も基準通りに動いているか』を確認できる管理の仕組み"
 
-  Nexus (The Enforcer):
-    role: "NWMAプロトコルの自動執行および合意形成プラットフォーム"
-    responsibility: "三者対話による『Why』の抽出、および例外ポリシー(A-303)の有効期限監視"
-    action: "Gemini Flash をエンジンとし、設計者の思考をデータモデルへ変換。ドリフト検知時はIaCによる強制修復を指示する"
+  Nexus:
+    role: "設計意図の抽出・整理・管理支援ツール群"
+    responsibility: "関係者との対話や既存資料からの『Why』抽出、および例外の期限・再評価時期の検知支援"
+    action: "AI（Gemini 等）を活用して対話や情報を構造化し、確度区分（Confirmed / Inferred / Observed / Pending）を管理しながら整合性確認や是正フローを支援する（最終判断と承認は人間の Owner / Architect が行う）"
 
-# 用語定義の昇華 (プロの是正に基づく)
+# 用語定義
 terminology_definition:
-  Asset (永続資産):
-    definition: "削除保護および不変性を強制されるデータ層。器の再生成に依存せず存続する『資産の核』。"
-  Vessel (計算資源):
-    definition: "使い捨て・再生成可能なリソース層。状態を持たず、SLO(A-200)に基づき自律的に置換・拡張される。"
-  Control (制御・執行):
-    definition: "同一性検証(Identity)に基づくアクセス制御。例外設定を『野良』にせず、期限付きポリシーとして管理する権限層。"
-  Why (設計判断理由):
-    definition: "『なぜ別の構成ではダメなのか』を証明する論理。レビューにおける必勝の武器であり、将来の負債化を防ぐ防腐剤。"
+  Data_Asset:
+    definition: "削除保護やバックアップ・リストア検証、RPO/RTO、暗号化等により復元可能性と整合性を守る重要データ・永続資産。基盤の再構築に依存せず存続できるよう管理する。"
+  Vessel:
+    definition: "再構築可能な計算・実行資源。原則として永続状態を分離し、SLOや運用ポリシーに基づき再作成・置換しやすくする。"
+  Control:
+    definition: "認証鍵・アクセス権限などの認可・秘密情報と、IaCのState情報などシステム全体の制御・信頼・構成状態を左右する重要資源。他リソースと分離し、最小権限・アクセス制限・暗号化・状態ロック・監査ログで保護する。"
+  Why:
+    definition: "『なぜその構成を選び、他の案を見送ったのか』を示す設計判断理由。設計レビューの説明根拠となり、背景を知らない安易な変更による劣化を防ぐ。"
 
-# 統治プロトコル (Governance Policy)
+# 管理統制ポリシー (Governance Policy)
 governance_policy:
   GP-001_review_standards:
-    - "技術的誠実さ: 異常系（Fail時アクション）が定義されていること。拒絶されるべきアクセスが物理的に遮断されること。"
-    - "責任の明確化: A-004〜007に基づき、誰が資産の権利を持ち、誰が構築を代行するかが明記されていること。"
-    - "NWMA思想との整合性: A-Noが『意志(Why)→実装(How)→試験(Evidence)』を貫通し、例外が期限管理されていること。"
+    - "技術的妥当性: 異常や失敗時の対応手順（Fail時アクション）が定義され、拒絶すべきアクセスや操作が適切に制限されていること。"
+    - "責任の明確化: Owner / Architect / Builder / Operator / Auditor の役割と責任境界が明記されていること。"
+    - "トレーサビリティ: 識別子（A-No / B-No / C-No）で意図（Intent）・構成（Structure）・検証証跡（Evidence）が追跡でき、例外に理由・リスク評価・代替統制・承認者・期限/再評価日・解消条件が紐づいていること。"
   GP-002_operational_rules:
-    - "Zero Drift Policy: IaC外の手動変更を『資産の汚染』と定義し、検知時は自動是正（C-Sheet）を試行すること。"
-    - "Persistence: ツリー構造、URL参照リスト、および失敗時のリカバリ手順の省略は『禁忌』とする。"
+    - "Zero Drift 志向と段階的是正: 設計・構成と実態のズレ（ドリフト）を検知し、Detect → Evaluate → Enforce の3ステップと安全条件に従って是正すること。"
+    - "証跡と手順の保持: 関連構造、参照先、障害・失敗時の復旧・是正手順を省略せず記録すること。"
   GP-003_system_standards:
-    - "Exception Governance: すべての特例設定には承認者と有効期限を紐付け、期限超過時は自動剥奪または警告を執行すること。"
+    - "Exception Governance: 特例設定を放置せず、承認者と有効期限・再評価日を紐づけ、期限到来や再評価時期を検知して解消・再承認・是正につなげること。"
 
-# 資産の三位一体 (The Triplets)
+# 設計・構成・検証の3要素 (A / B / C シート)
 artifacts:
-  A_Sheet: "Intent (意志と責任の資産化 - 統治憲法)"
-  B_Sheet: "Structure (構造の正本 - 物理執行図)"
-  C_Sheet: "Enforcement (自律的な証明 - 強制執行ドリル)"
+  A_Sheet: "Intent (設計の前提・要件と管理ルールの定義)"
+  B_Sheet: "Structure (実際の構成・実装と設計判断理由の記録)"
+  C_Sheet: "Evidence (検証シナリオ・実行証跡・是正記録)"
