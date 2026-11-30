@@ -52,7 +52,7 @@ Data Asset（永続データ・重要資産）、Vessel（再構築可能な計�
 ```yaml
 nwma_version: "v2026.6"
 sheet_id: "A-Sheet"
-sheet_version: "v1.1"
+sheet_version: "v1.2"
 status: "Approved"
 
 activity_log:
@@ -63,9 +63,11 @@ activity_log:
       - "例外管理（理由・承認者・期限/再評価日・代替統制）および Detect → Evaluate → Enforce の是正フローと整合。"
       - "Nexus（設計意図の抽出・整理・管理支援ツール群）の参照元として利用できるよう項目を構造化。"
     status: "READY"
-
+  - date: "2026-11-30"
+    action: "用語・表現の現場向け調整および管理体系との整合"
+    detail:
+      - "「設計憲法」「主権」「汚染」「不滅性」「強制執行」「野良」などの強い比喩や行政寄りの表現を整理し、実務向けの表現と用語（「設計・運用管理体系」「管理統制」等）に統一。"
+      - "リソース分類を Data Asset / Vessel / Control に揃え、秘密情報・IaC State の分離管理や例外の期限・再評価日・代替統制の記載項目を明確化。"
+      - "異常・未達時の対応を Detect → Evaluate → Enforce の流れと安全条件に整合。"
+    status: "READY"
 ```
-
----
-
-次は `B-Sheet`（構成・実装シート）や `C-Sheet`（検証・証跡シート）のテンプレート、あるいは実際の運用ケースのサンプルに進みますか？
