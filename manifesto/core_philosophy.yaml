@@ -1,7 +1,7 @@
 ```yaml
 version: "2026.04.26"
 project: "NWMA (Net Worth Management Architecture)"
-japanese_name: "IT資産価値管理方式"
+japanese_name: "IT資産価値管理アーキテクチャ"
 author_profile: "プラットフォームアーキテクト、インフラエンジニア"
 status: "LOCKED" # 基本ルールの確定状態
 
@@ -17,7 +17,7 @@ architecture_layers:
     role: "最上位の設計・運用管理体系"
     responsibility: "A/B/Cシートの整合性管理、および『責任管理（Ownership）』の確立"
     action: "Owner / Architect / Builder / Operator / Auditor の役割と責任境界を明確にし、権限の集中や私物化を防ぐ"
-    in_short: "10年後でも『なぜこの設計・構成なのか』と『現在も基準通りに動いているか』を確認できる管理の仕組み"
+    in_short: "10年後でも『なぜこの設計・構成なのか』と『現在も基準通りに動いているか』を確認できるIT資産価値管理アーキテクチャ"
 
   Nexus:
     role: "設計意図の抽出・整理・管理支援ツール群"
@@ -49,7 +49,7 @@ governance_policy:
     - "トレーサビリティ: 識別子（A-No / B-No / C-No）で意図（Intent）・構成（Structure）・検証証跡（Evidence）が追跡でき、例外に理由・リスク評価・代替統制・承認者・期限/再評価日・解消条件・期限切れ時処置が紐づいていること。"
 
   GP-002_operational_rules:
-    - "Zero Drift志向と段階的是正: 未承認・未管理の設定ドリフトを抑制し、承認済みの例外や動的な構成変更を区別したうえで、Detect → Evaluate → Enforceの3ステップと安全条件に従って是正すること。"
+    - "Zero Drift志向と段階的是正: 承認された設計・構成・運用ルールと実態の不整合を検知し、承認済みの例外や動的な構成変更を区別したうえで、Detect → Evaluate → Enforceの3ステップと安全条件に従って是正すること。"
     - "証跡と手順の保持: 関連構造、参照先、障害・失敗時の復旧・是正手順を省略せず記録すること。"
 
   GP-003_system_standards:
