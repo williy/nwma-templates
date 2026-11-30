@@ -1,4 +1,4 @@
-# NWMA Templates: IT資産価値管理方式 (Net Worth Management Architecture) v2026.6
+# NWMA Templates: IT資産価値管理アーキテクチャ (Net Worth Management Architecture) v2026.6
 
 NWMAは、システム設計における判断基準や運用ルールを文書とコードの両面で体系化し、ITシステムを「属人化した技術的負債・管理負債」ではなく「長く使い続けられる資産」として運用するための**設計・運用管理フレームワーク**です。
 
