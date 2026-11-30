@@ -1,13 +1,9 @@
+```yaml
 version: "2026.04.26"
-nwma_version: "2026.6"
 project: "NWMA (Net Worth Management Architecture)"
-japanese_name: "IT資産価値管理アーキテクチャ"
+japanese_name: "IT資産価値管理方式"
 author_profile: "プラットフォームアーキテクト、インフラエンジニア"
-status: "LOCKED" # 基本原則の確定状態。統制された変更は許容する
-
-# LOCKED の定義
-status_definition:
-  LOCKED: "基本原則の確定状態。通常の編集による原則変更は行わず、変更時は変更理由・影響評価・承認・バージョン更新を必要とする。"
+status: "LOCKED" # 基本ルールの確定状態
 
 # 核心的思想
 core_philosophy:
@@ -23,25 +19,10 @@ architecture_layers:
     action: "Owner / Architect / Builder / Operator / Auditor の役割と責任境界を明確にし、権限の集中や私物化を防ぐ"
     in_short: "10年後でも『なぜこの設計・構成なのか』と『現在も基準通りに動いているか』を確認できる管理の仕組み"
 
-  IWMA:
-    role: "インフラ基盤の構造・境界管理"
-    responsibility: "ネットワークやクラウド基盤など、リソースの物理的・論理的な構造と境界の定義・管理"
-    action: "Terraform等を用いて基盤構成をコード化し、設計意図と実際の構成の整合性を維持する"
-
-  PWMA:
-    role: "プラットフォーム・実行状態管理"
-    responsibility: "OS・ミドルウェア・コンテナ基盤など、実行環境の構成・状態管理"
-    action: "Ansible / Kubernetes等を用いて実行環境を構成し、設定ドリフトの検知・評価・是正を行う"
-
   Nexus:
     role: "設計意図の抽出・整理・管理支援ツール群"
     responsibility: "関係者との対話や既存資料からの『Why』抽出、および例外の期限・再評価時期の検知支援"
-    action: "AI等を活用して対話や情報を構造化し、確度区分を管理しながら整合性確認や是正フローを支援する（最終判断と承認は人間のOwner / Architectが行う）"
-    confidence_levels:
-      Confirmed: "責任者（Owner / Architect等）が確認・承認した設計判断。B-Sheet等の設計意図や例外承認に反映する。"
-      Inferred: "会話・既存資料・実装等から推定された未承認の内容。人間の確認・承認を経てConfirmedに昇格する。"
-      Observed: "実装・構成・監視等から観測された事実。Detectの入力やC-Sheetの証跡の補助情報として活用する。観測された事実が正しい設計や承認済みの状態であることを意味しない。"
-      Pending: "確認・承認待ちの内容。"
+    action: "AI等を活用して対話や情報を構造化し、確度区分（Confirmed / Inferred / Observed / Pending）を管理しながら整合性確認や是正フローを支援する（最終判断と承認は人間のOwner / Architectが行う）"
 
 # 用語定義
 terminology_definition:
@@ -52,36 +33,31 @@ terminology_definition:
     definition: "Assetのうち、データベース内の業務データや重要ファイルなど、失うと業務影響が大きい永続データ・重要資産。バックアップとリストア検証、RPO/RTO、保持期間、暗号化・鍵管理、削除保護、整合性検証により復元可能性と整合性を確保する。"
 
   Vessel:
-    definition: "再構築可能な計算・実行資源。原則として永続状態を分離し、再構築可能性と復旧目標（RTO）を考慮して置換・復旧できるようにする。サービス目標（SLO）への影響を評価し、永続状態はData Assetとして分離して管理する。"
+    definition: "再構築可能な計算・実行資源。原則として永続状態を分離し、再構築可能性と復旧目標（RTO）を考慮して置換・復旧できるようにする。サービス目標（SLO）への影響を評価し、永続状態はData_Assetとして分離して管理する。"
 
   Control:
-    definition: "認証情報（秘密鍵・証明書・トークン等）、認可情報（アクセス権限・IAMポリシー等）、IaCのState情報など、システム全体の制御・信頼・構成状態を左右する重要資源。最小権限・アクセス制限・暗号化・監査ログ・復旧手順を基本とし、IaC Stateには状態ロックも適用して保護する。認証情報・秘密情報の管理とIaC Stateは、保管先とアクセス権限を分けて管理する。"
+    definition: "認証情報（秘密鍵・証明書・トークン等）、認可情報（アクセス権限・IAMポリシー等）、IaCのState情報など、システム全体の制御・信頼・構成状態を左右する重要資源。最小権限・アクセス制限・暗号化・監査ログ・復旧手順を基本とし、IaC Stateには状態ロックも適用して保護する。"
 
   Why:
     definition: "『なぜその構成を選び、他の案を見送ったのか』を示す設計判断理由。設計レビューの説明根拠となり、背景を知らない安易な変更による劣化を防ぐ。"
-
-  Exception_ID:
-    definition: "個別の例外管理単位を識別するID。対象となるA-No / B-Noとの参照関係を保持し、複数のB-Sheetにまたがる例外も共通のIDで追跡できるようにする。"
 
 # 管理統制ポリシー (Governance Policy)
 governance_policy:
   GP-001_review_standards:
     - "技術的妥当性: 異常や失敗時の対応手順（Fail時アクション）が定義され、拒絶すべきアクセスや操作が適切に制限されていること。"
-    - "責任の明確化: Owner / Architect / Builder / Operator / Auditorの役割と責任境界が明記されていること。"
-    - "トレーサビリティ: 識別子（A-No / B-No / C-No）で意図（Intent）・構成（Structure）・検証証跡（Evidence）が追跡できること。"
-    - "例外管理: 例外にException-IDを付与し、理由・リスク評価・代替統制・承認者・期限/再評価日・解消条件・期限切れ時処置が紐づいていること。"
+    - "責任の明確化: Owner / Architect / Builder / Operator / Auditor の役割と責任境界が明記されていること。"
+    - "トレーサビリティ: 識別子（A-No / B-No / C-No）で意図（Intent）・構成（Structure）・検証証跡（Evidence）が追跡でき、例外に理由・リスク評価・代替統制・承認者・期限/再評価日・解消条件・期限切れ時処置が紐づいていること。"
 
   GP-002_operational_rules:
     - "Zero Drift志向と段階的是正: 未承認・未管理の設定ドリフトを抑制し、承認済みの例外や動的な構成変更を区別したうえで、Detect → Evaluate → Enforceの3ステップと安全条件に従って是正すること。"
     - "証跡と手順の保持: 関連構造、参照先、障害・失敗時の復旧・是正手順を省略せず記録すること。"
-    - "安全な是正: 自動是正は事前承認されたポリシー・権限・技術的安全条件の範囲内で実施し、破壊的変更や権限変更など影響の大きい操作は定められた承認フローを経ること。"
 
   GP-003_system_standards:
     - "Exception Governance: 特例設定を放置せず、承認者と有効期限・再評価日を紐づけ、期限到来や再評価時期を検知して解消・再承認・是正につなげること。"
-    - "Resource Classification: 管理対象リソースをAsset / Vessel / Controlに分類し、Assetのうち永続データ等はData Assetとして細分して、それぞれの性質に応じた保護・復旧方針を適用すること。"
 
 # 設計・構成・検証の3要素 (A / B / C シート)
 artifacts:
   A_Sheet: "Intent (設計の前提・要件と管理ルールの定義)"
   B_Sheet: "Structure (実際の構成・実装と設計判断理由の記録)"
   C_Sheet: "Evidence (検証シナリオ・実行証跡・是正記録)"
+```
