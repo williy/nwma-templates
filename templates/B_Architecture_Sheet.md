@@ -50,7 +50,7 @@ A-103（Control）および A-301 / A-302 に基づき、IaC の State 情報や
 ```yaml
 nwma_version: "v2026.6"
 sheet_id: "B-Sheet"
-sheet_version: "v1.1"
+sheet_version: "v1.2"
 status: "Draft" # Draft / Approved / Deprecated
 
 activity_log:
@@ -60,6 +60,13 @@ activity_log:
       - "設計判断理由（Why・不採用案・制約）と関連 A-No の明記を基本構成として整理。"
       - "Data Asset / Vessel / Control の分類と、Detect → Evaluate → Enforce の是正フローに整合。"
       - "B-No を識別子とし、IaC 定義や C-Sheet（検証・証跡）と紐づけて追跡できるよう構造化。"
+    status: "READY"
+  - date: "2026-11-30"
+    action: "用語・表現の現場向け調整およびリソース分類・保護方針との整合"
+    detail:
+      - "「汚染」「不滅性」「統治権」「禁忌」「工学的検閲」などの強い比喩や行政寄りの表現を整理し、実務向けの表現と用語に統一。"
+      - "1:1 紐付けの記述を関連 A-No（複数参照可）の明記へと改め、設計判断理由（Why・不採用案・制約）の記録方針に整合。"
+      - "第2章を Data Asset（永続データ・重要資産）に揃え、第4章の Control において秘密情報・鍵管理と IaC State の区別・保護を整理。"
     status: "READY"
 
 ```
